@@ -1,0 +1,395 @@
+/* ─── Reset & Base ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f5e6e6;
+  --card-bg: #ffffff;
+  --text: #2d3436;
+  --text-muted: #9b8585;
+  --accent: #CB0E0E;
+  --accent-hover: #A90B0B;
+  --accent-light: rgba(203, 14, 14, 0.10);
+  --shadow-out: 8px 8px 16px #d8bfbf, -8px -8px 16px #ffffff;
+  --shadow-in: inset 4px 4px 8px #d8bfbf, inset -4px -4px 8px #ffffff;
+  --shadow-btn: 4px 4px 10px #d8bfbf, -4px -4px 10px #ffffff;
+  --shadow-btn-active: inset 4px 4px 8px #d8bfbf, inset -4px -4px 8px #ffffff;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Auth page background image ─── */
+.login-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: linear-gradient(rgba(203, 14, 14, 0.45), rgba(203, 14, 14, 0.45)),
+              url('../assets/PowerTechs-UI-14-Baltazar.png') center / cover no-repeat fixed;
+  background-color: #b58f8f;
+}
+
+/* ─── Loading Screen ─── */
+.loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: var(--bg);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #d8bfbf;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Login / Auth Pages ─── */
+/* .login-page styles are already set above with the background image */
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-out);
+  padding: 40px 36px;
+  transition: box-shadow 0.2s;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-logo {
+  margin-bottom: 16px;
+}
+
+.login-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+
+.login-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* ─── Session Expired Banner ─── */
+.session-expired-banner {
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 16px;
+  padding: 12px 20px;
+  background: #fdeeee;
+  color: #A90B0B;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-out);
+}
+
+/* ─── Form Elements ─── */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.neumorphic-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--card-bg);
+  border: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-in);
+  outline: none;
+  transition: box-shadow 0.2s;
+}
+
+.neumorphic-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.neumorphic-input:focus {
+  box-shadow: inset 4px 4px 12px #d8bfbf, inset -4px -4px 12px #ffffff,
+              0 0 0 2px var(--accent-light);
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: color 0.15s;
+}
+
+.password-toggle:hover {
+  color: var(--accent);
+}
+
+/* ─── Form Row ─── */
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.forgot-link {
+  font-size: 14px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: box-shadow 0.15s, transform 0.1s;
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--accent);
+  box-shadow: var(--shadow-btn);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-primary:active {
+  box-shadow: var(--shadow-btn-active);
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-btn);
+}
+
+.btn-link {
+  background: none;
+  color: var(--accent);
+  box-shadow: none;
+  font-weight: 500;
+  margin-top: 12px;
+  height: auto;
+  padding: 8px;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+  background: var(--accent-light);
+}
+
+/* ─── Form Note ─── */
+.form-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ─── Alerts ─── */
+.alert {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.alert-error {
+  background: #fce8e8;
+  color: #CB0E0E;
+  border: 1px solid #f5c6cb;
+}
+
+.alert-success {
+  background: #fdeeee;
+  color: #7B241C;
+  border: 1px solid #eec8c8;
+}
+
+/* ─── Form Footer ─── */
+.form-footer {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.form-footer a {
+  font-size: 14px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.form-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ─── MFA Instruction ─── */
+.mfa-instruction {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+/* ─── Dashboard ─── */
+.dashboard-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: linear-gradient(rgba(203, 14, 14, 0.45), rgba(203, 14, 14, 0.45)),
+              url('../assets/PowerTechs-UI-14-Baltazar.png') center / cover no-repeat fixed;
+  background-color: #b58f8f;
+}
+
+.dashboard-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-out);
+  padding: 40px 36px;
+  text-align: center;
+}
+
+.dashboard-header {
+  margin-bottom: 32px;
+}
+
+.dashboard-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.user-info {
+  text-align: left;
+  margin-bottom: 32px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #e8d5d5;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.info-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 480px) {
+  .login-card, .dashboard-card {
+    padding: 28px 24px;
+  }
+}
+

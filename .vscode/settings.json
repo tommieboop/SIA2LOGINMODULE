@@ -1,0 +1,8 @@
+{
+  "files.associations": {
+    "*.env": "dotenv",
+    ".env": "dotenv",
+    "*.env.*": "dotenv"
+  },
+  "sqlcheck.enabled": false
+}
